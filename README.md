@@ -9,7 +9,9 @@
 
 ## Установка
 
-При публикации GitHub Release плагин автоматически собирается из коммита тега. Войдите в GitHub, откройте успешный запуск для тега релиза или последний успешный запуск ветки main и скачайте архив **antiafk-release-win32** из раздела **Artifacts**. [Сборки в GitHub Actions](https://github.com/dmitriyewich/-0antiafk/actions/workflows/build-release-win32.yml)
+Скачайте **!0antiafk.asi** из раздела **Assets** нужного релиза. Если файл скачался как **0antiafk.asi**, переименуйте его в **!0antiafk.asi**. [Релизы GitHub](https://github.com/dmitriyewich/-0antiafk/releases)
+
+Промежуточные сборки доступны 30 дней. Войдите в GitHub и скачайте архив **antiafk-release-win32** из раздела **Artifacts** успешного запуска. [Сборки в GitHub Actions](https://github.com/dmitriyewich/-0antiafk/actions/workflows/build-release-win32.yml)
 
 Нужен ASI Loader. Вручную положите **!0antiafk.asi** рядом с **gta_sa.exe** или в каталог ASI Loader и перезапустите игру. Для отключения удалите файл при закрытой игре.
 

@@ -3,8 +3,14 @@ name: Build !0antiafk Release Win32
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/build-release-win32.yml'
+      - '*.sln'
+      - '*.vcxproj'
+      - 'source/**'
   pull_request:
     branches: [main]
+  workflow_dispatch:
   release:
     types: [published]
 
@@ -16,19 +22,44 @@ jobs:
     runs-on: windows-2025-vs2026
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
         with:
           vs-version: '[18.0,19.0)'
 
       - name: Build !0antiafk.asi
         run: msbuild '.\!0antiafk.vcxproj' /t:Build /p:Configuration=Release /p:Platform=Win32
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: antiafk-release-win32
           path: build/Release/!0antiafk.asi
           if-no-files-found: error
+          retention-days: 30
+
+  publish_release:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download workflow artifact
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: antiafk-release-win32
+          path: release
+
+      - name: Upload release asset
+        uses: softprops/action-gh-release@718ea10b132b3b2eba29c1007bb80653f286566b # v3.0.1
+        with:
+          files: release/!0antiafk.asi
+          fail_on_unmatched_files: true
+          overwrite_files: false
